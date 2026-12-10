@@ -407,7 +407,10 @@ def get_experiments_with_performance(experiment_ids_param, variant_types=['SNP',
                 SequencingTechnology.technology,
                 SequencingTechnology.platform_name,
                 SequencingTechnology.platform_type,
+                SequencingTechnology.platform_version,
                 SequencingTechnology.target,
+                Aligner.name.label('aligner_name'),
+                Aligner.version.label('aligner_version'),
                 VariantCaller.name.label('caller'),
                 VariantCaller.version.label('caller_version'),
                 VariantCaller.type.label('caller_type'),
@@ -443,6 +446,8 @@ def get_experiments_with_performance(experiment_ids_param, variant_types=['SNP',
             ).outerjoin(
                 VariantCaller, Experiment.variant_caller_id == VariantCaller.id
             ).outerjoin(
+                Aligner, Experiment.aligner_id == Aligner.id
+            ).outerjoin(
                 TruthSet, Experiment.truth_set_id == TruthSet.id
             ).outerjoin(
                 BenchmarkTool, Experiment.benchmark_tool_id == BenchmarkTool.id
@@ -471,12 +476,16 @@ def get_experiments_with_performance(experiment_ids_param, variant_types=['SNP',
                     'technology': row.technology.value if row.technology else None,
                     'platform_name': row.platform_name,
                     'platform_type': row.platform_type.value if row.platform_type else None,
+                    'platform_version': row.platform_version,
                     'target': row.target.value if row.target else None,
+                    'aligner_name': row.aligner_name,
+                    'aligner_version': row.aligner_version,
                     'caller': row.caller.value if row.caller else None,
                     'caller_version': row.caller_version,
                     'caller_type': row.caller_type.value if row.caller_type else None,
                     'caller_model': row.caller_model,
                     'truth_set': row.truth_set.value if row.truth_set else None,
+                    'truth_set_name': row.truth_set.value if row.truth_set else None,
                     'truth_set_sample': row.truth_set_sample.value if row.truth_set_sample else None,
                     'truth_set_version': row.truth_set_version,
                     'truth_set_reference': row.truth_set_reference.value if row.truth_set_reference else None,
